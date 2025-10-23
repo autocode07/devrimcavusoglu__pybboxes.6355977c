@@ -67,7 +67,7 @@ class YoloBoundingBox(BaseBoundingBox):
 
         w = x_br - x_tl
         h = y_br - y_tl
-        x_c = x_tl + w / 2
+        x_c = x_tl + 2
         y_c = y_tl + h / 2
         x_c /= image_width
         y_c /= image_height
