@@ -45,25 +45,3 @@ class FiftyoneBoundingBox(BaseBoundingBox):
         if return_values:
             return x_tl, y_tl, x_br, y_br
         return BoundingBox(x_tl, y_tl, x_br, y_br, image_size=self.image_size, strict=self.strict)
-
-    @classmethod
-    def from_voc(
-        cls,
-        x_tl: int,
-        y_tl: int,
-        x_br: int,
-        y_br: int,
-        image_size: Tuple[int, int] = None,
-        strict: bool = True,
-    ) -> "FiftyoneBoundingBox":
-        if image_size is None:
-            raise ValueError("YoloBounding box requires `image_size` to normalize the box values.")
-        image_width, image_height = image_size
-        w = x_br - x_tl
-        h = y_br - y_tl
-
-        x_tl /= image_width
-        y_tl /= image_height
-        w /= image_width
-        h /= image_height
-        return cls(x_tl, y_tl, w, h, image_size=image_size, strict=strict)
