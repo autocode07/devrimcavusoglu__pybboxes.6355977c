@@ -43,8 +43,6 @@ class Box:
     def intersection(self, other: "Box") -> int:
         x_tl, y_tl = np.maximum((self.x_tl, self.y_tl), (other.x_tl, other.y_tl))
         x_br, y_br = np.minimum((self.x_br, self.y_br), (other.x_br, other.y_br))
-        if x_tl >= x_br or y_tl >= y_br:
-            return 0
         intersection_width = x_br - x_tl
         intersection_height = y_br - y_tl
         return int(intersection_width * intersection_height)
