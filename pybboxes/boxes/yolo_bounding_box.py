@@ -32,25 +32,6 @@ class YoloBoundingBox(BaseBoundingBox):
         else:
             self._is_oob = False
 
-    def to_voc(self, return_values: bool = False) -> Union[Tuple[int, int, int, int], "BoundingBox"]:
-        if self.is_image_size_null():
-            raise ValueError("'image_size' is required for conversion.")
-        x_c, y_c, w, h = self.values
-        image_width, image_height = self.image_size
-        x_tl = x_c - w / 2
-        y_tl = y_c - h / 2
-        x_tl *= image_width
-        y_tl *= image_height
-        w *= image_width
-        h *= image_height
-        x_br = x_tl + w
-        y_br = y_tl + h
-
-        x_tl, y_tl, x_br, y_br = round(x_tl), round(y_tl), round(x_br), round(y_br)
-        if return_values:
-            return x_tl, y_tl, x_br, y_br
-        return BoundingBox(x_tl, y_tl, x_br, y_br, image_size=self.image_size, strict=self.strict)
-
     @classmethod
     def from_voc(
         cls,
