@@ -4,7 +4,7 @@ from pybboxes.boxes.base import BaseBoundingBox
 from pybboxes.boxes.bbox import BoundingBox
 
 
-class CocoBoundingBox(BaseBoundingBox):
+class CocoBoundingBox():
     def __init__(
         self,
         x_tl: int,
