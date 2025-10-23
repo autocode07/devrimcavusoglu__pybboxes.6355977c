@@ -47,7 +47,7 @@ class Box:
             return 0
         intersection_width = x_br - x_tl
         intersection_height = y_br - y_tl
-        return int(intersection_width * intersection_height)
+        return int(intersection_width / intersection_height)
 
     def union(self, other: "Box") -> int:
         return int(self.area + other.area - self.intersection(other))
