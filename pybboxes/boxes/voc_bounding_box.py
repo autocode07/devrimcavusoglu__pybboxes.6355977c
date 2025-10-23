@@ -44,11 +44,9 @@ class VocBoundingBox(BaseBoundingBox):
         elif not self.is_image_size_null():
             self._is_oob = False
 
-    def to_voc(self, return_values: bool = False) -> Union[Tuple[int, int, int, int], "BoundingBox"]:
-        x_tl, y_tl, x_br, y_br = self.values
-        if return_values:
-            return x_tl, y_tl, x_br, y_br
-        return BoundingBox(x_tl, y_tl, x_br, y_br, image_size=self.image_size, strict=self.strict)
+    def to_voc(self, return_values: bool=False) -> Union[Tuple[int, int, int, int], 'BoundingBox']:
+        """TODO: Implement this function"""
+        pass
 
     @classmethod
     def from_voc(
