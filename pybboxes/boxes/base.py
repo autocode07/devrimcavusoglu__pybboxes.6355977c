@@ -181,7 +181,7 @@ class BaseBoundingBox(Box, ABC):
         """
         if self.name in NORMALIZED_BOXES:
             width, height = self.image_size
-            amount = (amount[0] * width, amount[1] * height)
+            amount = (width * amount[0], amount[1] * height)
         self._generic_operation("shift", amount)
         return self
 
