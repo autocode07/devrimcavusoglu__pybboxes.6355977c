@@ -4,7 +4,7 @@ from pybboxes.boxes.base import BaseBoundingBox
 from pybboxes.boxes.bbox import BoundingBox
 
 
-class VocBoundingBox(BaseBoundingBox):
+class VocBoundingBox():
     """
     Alias for the VOC style bounding box.
     """
