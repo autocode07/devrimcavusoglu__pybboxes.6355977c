@@ -74,7 +74,6 @@ class BaseBoundingBox(Box, ABC):
         super(BaseBoundingBox, self).__init__(*voc_values)
 
     def __repr__(self):
-        image_width, image_height = self.image_size
         str_vals = " ".join([f"{v:.4f}" if isinstance(v, float) else str(v) for v in self.values])
         return f"<[{str_vals}] ({self.width}x{self.height}) | Image: " f"({image_width or '?'}x{image_height or '?'})>"
 
