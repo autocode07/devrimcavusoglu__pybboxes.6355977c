@@ -100,9 +100,8 @@ class BaseBoundingBox(Box, ABC):
         self._image_size = image_size
 
     def is_image_size_null(self):
-        if self.image_size == (None, None):
-            return True
-        return False
+        """TODO: Implement this function"""
+        return self._image_size is None
 
     @property
     def values(self) -> Tuple:
