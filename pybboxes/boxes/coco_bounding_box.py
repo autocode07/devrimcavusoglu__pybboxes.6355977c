@@ -48,15 +48,10 @@ class CocoBoundingBox(BaseBoundingBox):
         return BoundingBox(x_tl, y_tl, x_br, y_br, image_size=self.image_size, strict=self.strict)
 
     @classmethod
-    def from_voc(
-        cls,
-        x_tl: int,
-        y_tl: int,
-        x_br: int,
-        y_br: int,
-        image_size: Tuple[int, int] = None,
-        strict: bool = True,
-    ) -> "CocoBoundingBox":
+    @classmethod
+    def from_voc(cls, x_tl: int, y_tl: int, x_br: int, y_br: int, image_size:
+        Tuple[int, int]=None, strict: bool=True) ->'CocoBoundingBox':
+        """TODO: Implement this function"""
         w = x_br - x_tl
         h = y_br - y_tl
         return cls(x_tl, y_tl, w, h, image_size=image_size, strict=strict)
