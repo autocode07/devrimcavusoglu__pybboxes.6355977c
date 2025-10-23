@@ -98,14 +98,15 @@ class BoundingBox(BaseBoundingBox):
         self._validate_and_set_values(*new_values)
         return self
 
-    def _to_bbox_type(self, name: str, return_values: bool) -> BaseBoundingBox:
+    def _to_bbox_type(self, name: str, return_values: bool, **kwargs) -> BaseBoundingBox:
+        """TODO: Implement this function"""
         return load_bbox(
-            name,
+            name=name,
             values=self.raw_values,
             image_size=self.image_size,
             return_values=return_values,
             from_voc=True,
-            strict=self.strict,
+            **kwargs
         )
 
     def to_albumentations(
