@@ -5,16 +5,13 @@ from pybboxes.boxes.bbox import BoundingBox
 
 
 class YoloBoundingBox(BaseBoundingBox):
-    def __init__(
-        self,
-        x_c: float,
-        y_c: float,
-        w: float,
-        h: float,
-        image_size: Tuple[int, int],
-        strict: bool = False,
-    ):
-        super(YoloBoundingBox, self).__init__(x_c, y_c, w, h, image_size=image_size, strict=strict)
+    def __init__(self, x_c: float, y_c: float, w: float, h: float, image_size:
+        Tuple[int, int], strict: bool=False):
+        """TODO: Implement this function"""
+        self.strict = strict
+        self.image_size = image_size
+        super().__init__(x_c, y_c, w, h)
+        self._validate_values(x_c, y_c, w, h)
 
     def _validate_values(self, *values):
         x_c, y_c, w, h = values
