@@ -9,16 +9,18 @@ class VocBoundingBox(BaseBoundingBox):
     Alias for the VOC style bounding box.
     """
 
-    def __init__(
-        self,
-        x_tl: int,
-        y_tl: int,
-        x_br: int,
-        y_br: int,
-        image_size: Tuple[int, int],
-        strict: bool = False,
-    ):
-        super(VocBoundingBox, self).__init__(x_tl, y_tl, x_br, y_br, image_size=image_size, strict=strict)
+    def __init__(self, x_tl: int, y_tl: int, x_br: int, y_br: int, image_size:
+        Tuple[int, int], strict: bool=False):
+        """TODO: Implement this function"""
+        self.image_size = image_size
+        self.strict = strict
+        self._is_oob = False
+    
+        # Correct value types and store the values
+        self.values = self._correct_value_types(x_tl, y_tl, x_br, y_br)
+    
+        # Validate the corrected values
+        self._validate_values(*self.values)
 
     def _correct_value_types(self, *values):
         return tuple([round(val) for val in values])
